@@ -7,9 +7,8 @@ import (
 )
 
 type GitObject interface {
-	serialize(*repository.GitRepository) ([]byte, error)
-	deserialize(any) error
-	init()
+	Serialize(*repository.GitRepository) ([]byte, error)
+	deserialize([]byte) error
 	format() string
 }
 
