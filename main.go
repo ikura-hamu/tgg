@@ -25,12 +25,10 @@ func main() {
 		os.Exit(1)
 	}
 
-	if cmdFn != nil {
-		err := cmdFn(args[1:])
-		if err != nil {
-			fmt.Fprintf(os.Stderr, "%s failed: %v", subCmd, err)
-			os.Exit(1)
-		}
+	err := cmdFn(args[1:])
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "%s failed: %v", subCmd, err)
+		os.Exit(1)
 	}
 
 }
