@@ -8,9 +8,13 @@ import (
 )
 
 type Config struct {
-	Core struct {
-		Repositoryformatversion int
-	}
+	Core *CoreConfig
+}
+
+type CoreConfig struct {
+	Repositoryformatversion int
+	Filemode                bool
+	Bare                    bool
 }
 
 func ParseConfig(gitDir string) (*Config, error) {
@@ -21,4 +25,14 @@ func ParseConfig(gitDir string) (*Config, error) {
 		return nil, fmt.Errorf("parse config: %w", err)
 	}
 	return &conf, nil
+}
+
+func defaultConfig() *Config {
+	return &Config{
+		Core: &CoreConfig{
+			Repositoryformatversion: 0,
+			Filemode:                false,
+			Bare:                    false,
+		},
+	}
 }

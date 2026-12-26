@@ -43,9 +43,7 @@ func TestFile(t *testing.T) {
 			t.Parallel()
 
 			conf := &repository.Config{
-				Core: struct{ Repositoryformatversion int }{
-					Repositoryformatversion: 0,
-				},
+				Core: &repository.CoreConfig{},
 			}
 
 			tmpDir := t.TempDir()

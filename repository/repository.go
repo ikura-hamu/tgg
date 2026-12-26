@@ -12,10 +12,10 @@ type GitRepository struct {
 	conf     *Config
 }
 
-const repositoryPath = ".tgg"
+const TGG_REPOSITORY_PATH = ".tgg"
 
 func NewGitRepository(worktree string, conf *Config) (*GitRepository, error) {
-	gitDir := filepath.Join(worktree, repositoryPath)
+	gitDir := filepath.Join(worktree, TGG_REPOSITORY_PATH)
 	if fileInfo, err := os.Stat(gitDir); err != nil {
 		return nil, fmt.Errorf("stat git dir: %w", err)
 	} else if !fileInfo.IsDir() {
