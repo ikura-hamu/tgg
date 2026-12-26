@@ -8,7 +8,7 @@ import (
 )
 
 type Config struct {
-	Core *CoreConfig
+	Core CoreConfig
 }
 
 type CoreConfig struct {
@@ -29,7 +29,7 @@ func ParseConfig(gitDir string) (*Config, error) {
 
 func defaultConfig() *Config {
 	return &Config{
-		Core: &CoreConfig{
+		Core: CoreConfig{
 			Repositoryformatversion: 0,
 			Filemode:                false,
 			Bare:                    false,

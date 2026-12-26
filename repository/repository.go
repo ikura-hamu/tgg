@@ -14,6 +14,14 @@ type GitRepository struct {
 
 const TGG_REPOSITORY_PATH = ".tgg"
 
+func loadGitRepository(worktree string) (*GitRepository, error) {
+	conf, err := ParseConfig(filepath.Join(worktree, TGG_REPOSITORY_PATH))
+	if err != nil {
+		return nil, fmt.Errorf("parse config: %w", err)
+	}
+	return NewGitRepository(worktree, conf)
+}
+
 func NewGitRepository(worktree string, conf *Config) (*GitRepository, error) {
 	gitDir := filepath.Join(worktree, TGG_REPOSITORY_PATH)
 	if fileInfo, err := os.Stat(gitDir); err != nil {
