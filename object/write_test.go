@@ -23,9 +23,8 @@ type fakeObject struct {
 
 var _ GitObject = (*fakeObject)(nil)
 
-func (o *fakeObject) serialize(*repository.GitRepository) ([]byte, error) { return o.data, o.err }
-func (o *fakeObject) deserialize(any) error                               { return nil }
-func (o *fakeObject) init()                                               {}
+func (o *fakeObject) Serialize(*repository.GitRepository) ([]byte, error) { return o.data, o.err }
+func (o *fakeObject) deserialize([]byte) error                            { return nil }
 func (o *fakeObject) format() string                                      { return o.fmt }
 
 func setupRepository(t *testing.T) (repo *repository.GitRepository, objectsDir string) {

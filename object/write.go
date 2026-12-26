@@ -13,7 +13,7 @@ import (
 )
 
 func WriteObject(obj GitObject, repo *repository.GitRepository) (Sha1Hash, error) {
-	data, err := obj.serialize(repo)
+	data, err := obj.Serialize(repo)
 	if err != nil {
 		return Sha1Hash{}, fmt.Errorf("serialize: %w", err)
 	}

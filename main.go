@@ -20,6 +20,10 @@ func main() {
 	switch subCmd {
 	case "init":
 		cmdFn = cmd.InitCmd
+	case "cat-file":
+		cmdFn = cmd.CatFileCmd
+	case "hash-object":
+		cmdFn = cmd.HashObjectCmd
 	default:
 		fmt.Fprintf(os.Stderr, "Unknown subcommand: %s\n", subCmd)
 		os.Exit(1)
@@ -27,7 +31,7 @@ func main() {
 
 	err := cmdFn(args[1:])
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "%s failed: %v", subCmd, err)
+		fmt.Fprintf(os.Stderr, "%s failed: %v\n", subCmd, err)
 		os.Exit(1)
 	}
 
